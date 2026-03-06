@@ -6,7 +6,6 @@ class MineSweeperGUI:
     def __init__(self, size, mines):
         self.root = tk.Tk()
         self.root.title("Minesweeper")
-        self.flag_image = tk.PhotoImage(file="flag.png") # Load flag image
         self.game = GameLogic(size, mines)
         self.size = size
         self.buttons = [[None for _ in range(size)] for _ in range(size)] # Button references
@@ -35,7 +34,7 @@ class MineSweeperGUI:
     def create_buttons(self):
         for r in range(self.size):
             for c in range(self.size):
-                btn = tk.Button(self.root, width=2, height=1, command=lambda r=r, c=c: self.click(r, c)) # Left-click
+                btn = tk.Button(self.root, width=2, height=1, font=("Arial", 10), anchor="center", command=lambda r=r, c=c: self.click(r, c)) # Left-click
                 btn.bind("<Button-3>", lambda e, r=r, c=c: self.flag(r, c)) # Right-click(flag)
                 btn.grid(row=r, column=c) #
                 self.buttons[r][c] = btn
@@ -70,7 +69,8 @@ class MineSweeperGUI:
         if self.game.revealed[r][c]:
             return
         self.game.flagged[r][c] = not self.game.flagged[r][c]
-        self.buttons[r][c].config(image = self.flag_image if self.game.flagged[r][c] else "", relief="flat", bd = 1)
+        flag_text = "🚩" if self.game.flagged[r][c] else ""
+        self.buttons[r][c].config(text=flag_text, font=("Arial", 10), anchor="center")
 
     #------------------------------------------
     # Update button states
