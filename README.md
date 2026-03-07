@@ -16,10 +16,10 @@ This project recreates the classic Minesweeper game where the player must reveal
 ```
 minesweeper-python
 │
-├── main.py # Run the game
-├── board.py # Game board logic
-├── cell.py # Cell data structure
-├── game.py # Main game logic
+├── main.py        # Entry point to run the game
+├── gui.py         # Graphical User Interface
+├── game_logic.py  # Main game logic (mine generation, DFS reveal, flag handling)
+└── README.md      # Project documentation
 ```
 
 ## Algorithm Used
@@ -57,3 +57,4 @@ This algorithm helps open large empty areas quickly, just like the original Mine
 - DFS algorithm for auto-reveal
 - GUI design
 - Testing and bug fixing
+
